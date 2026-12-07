@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ศึกประกอบร่าง 4 ธาตุ</title>
+<meta name="claude:search" content="เกมห้องเรียนบนเว็บ ครูกดสุ่มแจกชิ้นส่วนตัวละคร 2 มิติ (ตัวละคร ชุดเกราะ เครื่องราง อาวุธ ไอเทม) ในธาตุดิน น้ำ ลม ไฟ แล้วแจกรหัสลับเฉพาะตัวเป็นสลิป QR หรืออีเมล นักเรียนเห็นเฉพาะของตัวเองและเพื่อนในกลุ่ม รวมกลุ่ม 3 คนประกอบร่าง แลกของ และให้ครูนำตัวแทนไปสู้อัตโนมัติบนโปรเจกเตอร์ มีการ์ดภาพด้านหน้าและด้านข้างสำหรับปั้นโมเดล 3D เพื่อพิมพ์ 3 มิติ คล้ายเกมการ์ดสะสมและ auto-battler">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: เกมห้องเรียนที่สนุก ชัด อ่านง่ายบนโปรเจกเตอร์
+   IDEA: กล่องเกมการ์ดสะสม + เวทีประลอง ชิ้นส่วนเป็นการ์ดที่ถือแลกกันได้
+   PICTURE: ตัวละคร 2D แบบซ้อนชั้น (paper doll) ที่ประกอบจากชิ้นส่วนจริง
+   COLOUR and TYPE: เวทีม่วงเข้มเป็นกรอบ ธาตุ 4 สีเป็นตัวนำ / Mitr + IBM Plex Sans Thai
+   LAYOUT: แถบหัวเวที + 4 หน้า นักเรียน / ประกอบทีม / สนามประลอง / กติกา */
+:root{color-scheme:light dark;--bg:light-dark(#f3efe9,#16111b);--ink:light-dark(#22182b,#f0e9f4);--card:light-dark(#fffdf9,#221a2a);--line:light-dark(#ddd3c6,#3b3046);--mut:light-dark(#695d73,#ab9fb6);--stage:#251a30;--gold:#f2b134}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,textarea,select{font:inherit;color:inherit}
+input,textarea{font-size:16px;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-family:Mitr,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}.btn:disabled{opacity:.4;cursor:default}
+.mut{color:var(--mut)}.small{font-size:14px}.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--stage);color:#f6eefa;padding:14px max(4vw,16px) 0}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.logo{display:flex;align-items:center;gap:12px;margin-right:auto}
+.logo h1{font-size:clamp(22px,3vw,30px)}.logo small{display:block;font-family:"IBM Plex Sans Thai";font-weight:400;font-size:14px;color:#c9b8d6}
+.who{font-size:14px;color:#c9b8d6}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:14px;max-width:1240px;margin-inline:auto}
+nav.tabs a{flex:none;color:#d9c9e5;text-decoration:none;font-family:Mitr,sans-serif;padding:10px 18px;border-radius:12px 12px 0 0;min-height:44px}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav.tabs a.tch{color:var(--gold)}
+footer{padding:24px max(4vw,16px);font-size:14px;color:var(--mut)}footer a{color:inherit}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="logo">
+      <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><g transform="translate(26 26)"><circle r="24" fill="#3a2a48"/><circle cx="0" cy="-12" r="8" fill="#e04a2f"/><circle cx="12" cy="0" r="8" fill="#2fae8e"/><circle cx="0" cy="12" r="8" fill="#a8742f"/><circle cx="-12" cy="0" r="8" fill="#2f7fd1"/><circle r="5" fill="#f2b134"/></g></svg>
+      <h1>ศึกประกอบร่าง 4 ธาตุ<small>ดิน · น้ำ · ลม · ไฟ — เกมออกแบบตัวละครสำหรับห้อง ม.2</small></h1>
+    </div>
+    <span class="who" id="who"></span>
+  </div>
+  <nav class="tabs" aria-label="หน้า">
+    <a href="#me">ของของฉัน</a><a href="#team">ประกอบทีม</a><a href="#rules">กติกา</a><a href="#teacher" class="tch" id="navT">ครู</a><a href="#arena" class="tch" id="navA">สนามประลอง</a>
+  </nav>
+</header>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.ic{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;cursor:default}
+.ic .hd{display:flex;align-items:center;gap:8px;padding:8px 12px;color:#fff;font-family:Mitr,sans-serif}
+.ic .hd .cat{margin-right:auto;font-size:14px}.ic .hd b{font-size:18px;letter-spacing:.02em}
+.ic svg.pv{display:block;width:100%;height:170px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--ec) 22%,transparent),transparent 70%)}
+.ic .bd{padding:10px 14px 14px}.ic .nm{font-family:Mitr,sans-serif;font-size:18px}
+.ic ul{margin:6px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
+button.ic{cursor:pointer;font:inherit;color:inherit}button.ic[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
+.ic .trade{font-size:12px;background:var(--gold);color:#22182b;border-radius:6px;padding:1px 6px}
+.stuin{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0 22px}
+.stuin label{display:grid;gap:4px;font-size:14px}.stuin input{width:140px;font-size:22px;font-family:Mitr,sans-serif;text-align:center}
+.note{border-left:4px solid var(--gold);padding:8px 14px;background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:0 10px 10px 0;margin-top:20px}
+</style>
+<main>
+<section id="v-me" class="band view"><div class="wrap">
+  <div id="meEmpty">
+    <h2>เปิดของของฉัน</h2>
+    <p class="mut">สแกน QR code บนสลิปจากครู หรือกรอกรหัสลับ 16 ตัวที่ได้รับ</p>
+    <div class="stuin"><label>รหัสลับ<input id="meIn" class="tok" maxlength="19" placeholder="ABCD-EFGH-JKLM-NPQR" autocomplete="off"></label><button class="btn" id="meGo">เปิดของ</button></div>
+    <p id="meMsg" class="small" style="color:#c2412a"></p>
+  </div>
+  <div id="meHas" class="hide">
+    <div class="row" style="justify-content:space-between;align-items:end;margin-bottom:14px">
+      <div><h2 id="meTitle">ของของฉัน</h2><p class="mut" style="margin:4px 0 0">รหัสลับของฉัน <b class="tokv" id="meTok"></b></p></div>
+      <button class="btn ghost" id="meOut">ใช้รหัสอื่น</button>
+    </div>
+    <div id="meCards" class="cards"></div>
+    <p class="note small">ให้รหัสลับนี้กับ <b>เพื่อนในกลุ่มเท่านั้น</b> ใครมีรหัสนี้จะเห็นของทั้งหมดของเรา ตอนแลกของกับกลุ่มอื่น ผู้ให้ต้องบอกรหัสลับนี้ให้ผู้รับด้วย</p>
+  </div>
+</div></section>
+
+<style>
+.tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:24px;align-items:start}
+.tb .side{position:sticky;top:12px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+@media(max-width:900px){.tb{grid-template-columns:minmax(0,1fr)}.tb .side{position:static;order:-1}}
+.frm{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0}
+.frm label{display:grid;gap:4px;font-size:14px}.frm input{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:2px 4px 2px 12px;font-size:14px}
+.chip button{border:0;background:transparent;min-width:32px;min-height:32px;cursor:pointer;border-radius:50%}
+.grp{margin-top:22px}.grp h3{margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.stats div{background:var(--bg);border-radius:10px;padding:6px 8px;text-align:center}.stats b{display:block;font-family:Mitr,sans-serif;font-size:20px}.stats span{font-size:12px;color:var(--mut)}
+.slots{list-style:none;margin:8px 0;padding:0;font-size:14px}.slots li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0}
+.code{display:block;width:100%;font-family:ui-monospace,monospace;font-size:14px;word-break:break-all;background:var(--bg);border-radius:10px;padding:10px;margin:8px 0}
+.res{border-radius:10px;padding:8px 10px;color:#fff;font-size:14px;margin:6px 0}
+.dcard{background:#fff;color:#22182b;border:2px solid #22182b;border-radius:16px;padding:18px;margin-top:28px}
+.dcard .vw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dcard .vw figure{margin:0;border:1px solid #cfc6d8;border-radius:12px;background:repeating-linear-gradient(0deg,#f6f3f9 0 1px,transparent 1px 20px),repeating-linear-gradient(90deg,#f6f3f9 0 1px,transparent 1px 20px)}
+.dcard figcaption{text-align:center;font-size:13px;padding:4px;color:#695d73}
+.dcard svg{display:block;width:100%;height:auto}
+.dcard table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}.dcard td,.dcard th{border-bottom:1px solid #ddd3e6;padding:6px;text-align:left;vertical-align:top}
+@media print{body:not(.p-slips) .top,body:not(.p-slips) footer,body:not(.p-slips) .view:not(#v-team),body:not(.p-slips) .tb{display:none!important}.dcard{border:0;margin:0}}
+</style>
+<style>.tok{font-family:ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}.tokv{font-family:ui-monospace,monospace;letter-spacing:.06em}
+.give{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.give button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:6px 12px;cursor:pointer;font:inherit;color:inherit}</style>
+<section id="v-team" class="band view hide"><div class="wrap">
+  <div class="tb">
+    <div>
+      <h2>ประกอบร่างตัวแทนกลุ่ม</h2>
+      <p class="mut">ใส่รหัสลับของเพื่อนในกลุ่ม 2 คน แล้วแตะการ์ดเพื่อสวมใส่ ช่องละ 1 ชิ้น</p>
+      <div class="frm" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+        <label style="grid-column:1/-1">ชื่อทีม<input id="tName" maxlength="24" value="ทีมของเรา"></label>
+        <label>ฉัน<input id="m1" class="tok" readonly></label>
+        <label>เพื่อนคนที่ 1<input id="m2" class="tok" maxlength="19" placeholder="รหัสลับของเพื่อน" autocomplete="off"></label>
+        <label>เพื่อนคนที่ 2<input id="m3" class="tok" maxlength="19" placeholder="รหัสลับของเพื่อน" autocomplete="off"></label>
+      </div>
+      <div class="row"><button class="btn" id="tLoad">โหลดของในกลุ่ม</button><span id="tMsg" class="small" style="color:#c2412a"></span></div>
+      <div class="grp">
+        <h3>รับของที่แลกมาจากกลุ่มอื่น <span class="mut small">(สูงสุด 2 ชิ้น)</span></h3>
+        <p class="small mut" style="margin:4px 0 0">กรอกรหัสลับของผู้ให้ แล้วกดเลือกชิ้นที่ตกลงแลกกัน</p>
+        <div class="row" style="margin-top:8px"><input id="trIn" class="tok" maxlength="19" placeholder="รหัสลับของผู้ให้" style="width:240px" autocomplete="off"><button class="btn ghost" id="trAdd">ดูของผู้ให้</button><span id="trMsg" class="small mut"></span></div>
+        <div id="trGive" class="give"></div>
+        <div id="trList" class="row" style="margin-top:8px"></div>
+      </div>
+      <div id="pool"></div>
+    </div>
+    <aside class="side" aria-label="ตัวแทนกลุ่ม">
+      <h3 id="sName">ทีม</h3>
+      <svg id="sDoll" viewBox="0 0 200 260" style="width:100%;max-height:300px" role="img" aria-label="ตัวละครที่ประกอบแล้ว"></svg>
+      <div id="sRes"></div>
+      <div class="stats" id="sStats"></div>
+      <ul class="slots" id="sSlots"></ul>
+      <p class="small mut" style="margin:10px 0 0">รหัสทีม ส่งให้ครูนำไปลงสนาม</p>
+      <code class="code" id="sCode"></code>
+      <button class="btn" id="sCopy" style="width:100%">คัดลอกรหัสทีม</button>
+    </aside>
+  </div>
+  <div class="dcard" id="dcard"></div>
+</div></section>
+
+<style>
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:16px}
+.tg>div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px}
+.tg label{display:grid;gap:4px;font-size:14px;margin-bottom:10px}.tg input,.tg textarea{width:100%}
+.seed{font-family:ui-monospace,monospace;font-size:26px;letter-spacing:.08em;background:var(--bg);border-radius:10px;padding:8px 12px;display:inline-block;margin:6px 0}
+table.ov{width:100%;border-collapse:collapse;font-size:14px}table.ov th,table.ov td{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.dot{display:inline-block;padding:1px 7px;border-radius:6px;color:#fff;font-size:12px;margin:1px 2px 1px 0;white-space:nowrap}
+.lk{min-height:36px;padding:2px 10px;font-size:14px}
+.slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0;margin-top:18px;background:#fff;color:#22182b}
+.slip{border:1px dashed #9a8fa6;padding:12px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;break-inside:avoid}
+.slip .q{width:96px;height:96px}.slip .q img,.slip .q canvas{width:96px!important;height:96px!important}
+.slip b{font-family:Mitr,sans-serif;font-size:16px}.slip small{display:block;font-size:11px;color:#695d73;line-height:1.35}.slip .tokv{font-size:13px;display:block;margin:3px 0}
+@media print{body.p-slips>*:not(main),body.p-slips main>*:not(#v-teacher),body.p-slips #v-teacher .tg,body.p-slips #v-teacher .noprint,body.p-slips #v-teacher h2{display:none!important}body.p-slips .band{padding:0}body.p-slips .slips{grid-template-columns:repeat(3,1fr)}}
+</style>
+<section id="v-teacher" class="band view hide"><div class="wrap">
+  <h2>แผงควบคุมครู</h2>
+  <div id="tLock">
+    <p class="mut">ตั้งรหัสผ่านครูของคุณเอง ใช้รหัสเดิมทุกครั้ง รหัสนี้ใช้ลงลายมือชื่อรหัสลับของนักเรียน ทำให้ปลอมรหัสไม่ได้ เก็บไว้ในเครื่องนี้เท่านั้น ไม่ได้ส่งไปที่ใด</p>
+    <div class="row"><input id="tPass" type="password" placeholder="รหัสผ่านครู (อย่างน้อย 6 ตัว)" style="width:280px" autocomplete="current-password"><button class="btn" id="tUnlock">เข้าสู่แผงครู</button><span id="tLockMsg" class="small" style="color:#c2412a"></span></div>
+  </div>
+  <div id="tPanel" class="hide">
+    <div class="tg noprint">
+      <div>
+        <h3>1. สุ่มแจกของ</h3>
+        <p class="small mut">ชุดของปัจจุบัน (จดไว้ ใช้กู้คืนบนเครื่องอื่น)</p>
+        <div class="seed" id="tSeed">—</div>
+        <div class="row" style="margin-top:6px"><button class="btn" id="tDeal">สุ่มแจกของใหม่</button></div>
+        <p class="small mut">การสุ่มใหม่ทำให้รหัสลับชุดเดิมใช้ไม่ได้</p>
+        <label style="margin-top:10px">กู้คืนชุดของเดิม<input id="tRestore" class="tok" placeholder="เช่น K7Q2MX-3F" maxlength="12"></label>
+        <button class="btn ghost" id="tRestoreGo">กู้คืน</button> <span id="tSeedMsg" class="small"></span>
+      </div>
+      <div>
+        <h3>2. ข้อมูลห้อง</h3>
+        <label>ชื่อห้อง<input id="tRoom" value="ม.2/1" maxlength="20"></label>
+        <label>จำนวนนักเรียน (เปลี่ยนแล้วรหัสลับทั้งหมดจะเปลี่ยน)<input id="tN" type="number" min="3" max="60" value="30"></label>
+        <label>ที่อยู่เว็บ (ลิงก์ Vercel ของเกมนี้)<input id="tBase" placeholder="https://ชื่อโปรเจกต์.vercel.app/"></label>
+        <button class="btn ghost" id="tLockBtn">ออกจากแผงครู</button>
+      </div>
+      <div>
+        <h3>3. รายชื่อและอีเมล</h3>
+        <label>บรรทัดละคน: รหัส, ชื่อ, อีเมล<textarea id="tRoster" rows="6" placeholder="001, เด็กชายสมชาย ใจดี, somchai@school.ac.th"></textarea></label>
+        <div class="row"><button class="btn" id="tSlips">พิมพ์สลิป QR</button><button class="btn ghost" id="tCsv">คัดลอก CSV สำหรับส่งอีเมล</button></div>
+        <p class="small mut" id="tCsvMsg">CSV ใช้กับ Mail Merge ใน Gmail / Google Sheets ได้</p>
+      </div>
+    </div>
+    <h3 class="noprint" style="margin-top:26px">ของของนักเรียนทุกคน <span class="small mut">(เห็นเฉพาะครู)</span></h3>
+    <div class="scroll noprint"><table class="ov"><thead><tr><th>รหัส</th><th>ชื่อ</th><th>ชิ้นส่วน</th><th>รหัสลับ</th><th>ส่ง</th></tr></thead><tbody id="tOv"></tbody></table></div>
+    <div class="slips" id="slips"></div>
+  </div>
+</div></section>
+
+<style>
+.ar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:24px;align-items:start}
+@media(max-width:900px){.ar{grid-template-columns:minmax(0,1fr)}}
+.stage{background:radial-gradient(ellipse at 50% 100%,#4b3560,#251a30 70%);border-radius:20px;color:#f6eefa;padding:16px;position:relative;overflow:hidden}
+.fight{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:8px}
+.ftr{position:relative;text-align:center}.ftr h3{font-size:clamp(16px,2.4vw,24px)}
+.ftr svg{width:100%;max-height:clamp(200px,34vw,360px);display:block;margin:0 auto}
+.hp{height:16px;background:#1a1222;border-radius:8px;overflow:hidden;margin:6px 0 2px;border:1px solid #6b5880}
+.hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5fd07a,#a4e26b);transition:width .35s}
+.hp.low i{background:linear-gradient(90deg,#e04a2f,#f2b134)}
+.hpt{font-size:13px;color:#c9b8d6}
+.vs{font-family:Mitr,sans-serif;font-size:clamp(24px,4vw,44px);color:var(--gold);padding-bottom:40%}
+.pop{position:absolute;left:50%;top:35%;font-family:Mitr,sans-serif;font-size:clamp(22px,3.4vw,38px);font-weight:600;transform:translateX(-50%);animation:pop 1s ease-out forwards;pointer-events:none;text-shadow:0 2px 0 #000}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-60px) scale(1)}}
+.hit{animation:hit .35s}@keyframes hit{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.lunge-l{animation:ll .4s}@keyframes ll{50%{transform:translateX(30px)}}
+.lunge-r{animation:lr .4s}@keyframes lr{50%{transform:translateX(-30px)}}
+.log{list-style:none;margin:12px 0 0;padding:0;max-height:220px;overflow:auto;font-size:15px}
+.log li{padding:5px 8px;border-radius:8px}.log li:first-child{background:#ffffff14;font-size:17px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.win{position:absolute;inset:0;display:grid;place-items:center;background:#0009;font-family:Mitr,sans-serif;font-size:clamp(28px,5vw,56px);color:var(--gold);text-align:center}
+.tlist{list-style:none;padding:0;margin:8px 0}.tlist li{border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px;background:var(--card)}
+.tlist .warn{color:#c2412a;font-size:13px}.tlist .ok{color:#2f8f5b;font-size:13px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pick select{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:6px;font-size:16px}
+table.std{width:100%;border-collapse:collapse;font-size:15px}table.std th,table.std td{padding:6px;border-bottom:1px solid var(--line);text-align:left}table.std td.n{text-align:right}
+</style>
+<section id="v-arena" class="band view hide"><div class="wrap">
+  <div class="ar">
+    <div>
+      <div class="stage" id="stage">
+        <div class="fight">
+          <div class="ftr" id="fA"></div><div class="vs">VS</div><div class="ftr" id="fB"></div>
+        </div>
+        <ol class="log" id="log" aria-live="polite"></ol>
+      </div>
+      <div class="ctl">
+        <div class="pick" style="flex:1 1 320px"><select id="selA" aria-label="ทีม A"></select><select id="selB" aria-label="ทีม B"></select></div>
+        <button class="btn" id="bStart">เริ่มประลอง</button>
+        <button class="btn ghost" id="bSpeed">ความเร็ว 1×</button>
+        <button class="btn ghost" id="bSkip">ข้ามไปผล</button>
+      </div>
+    </div>
+    <div>
+      <h3>ตารางคะแนน</h3>
+      <table class="std"><thead><tr><th>ทีม</th><th class="n">ชนะ</th><th class="n">แพ้</th></tr></thead><tbody id="std"></tbody></table>
+      <div class="row" style="margin:10px 0"><button class="btn ghost" id="bSwiss">จับคู่รอบถัดไป (สวิส)</button></div>
+      <div id="pairs" class="row"></div>
+      <h3 style="margin-top:22px">ทีมที่ลงทะเบียน</h3>
+      <textarea id="tIn" rows="3" style="width:100%;margin-top:8px" placeholder="วางรหัสทีม บรรทัดละ 1 ทีม"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn" id="bAdd">เพิ่มทีม</button><button class="btn ghost" id="bSample">ใส่ทีมตัวอย่าง</button><button class="btn ghost" id="bClear">ล้างทั้งหมด</button></div>
+      <ul class="tlist" id="tlist"></ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin-top:18px}
+.rg>div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px}
+.rg table{width:100%;border-collapse:collapse;font-size:15px}.rg td,.rg th{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rg ol,.rg ul{padding-left:20px;margin:8px 0}.rg li{margin-bottom:6px}
+.formula{font-family:ui-monospace,monospace;background:var(--bg);border-radius:10px;padding:10px;font-size:14px;overflow-x:auto}
+</style>
+<section id="v-rules" class="band view hide"><div class="wrap">
+  <h2>กติกาสำหรับครูและนักเรียน</h2>
+  <div class="rg">
+    <div><h3>วงจรธาตุ</h3><svg id="cycle" viewBox="0 0 300 260" style="width:100%;max-width:380px" role="img" aria-label="ไฟชนะลม ลมชนะดิน ดินชนะน้ำ น้ำชนะไฟ"></svg>
+      <p class="small">ธาตุที่ได้เปรียบตีแรง ×1.3 ธาตุที่เสียเปรียบตีเบา ×0.8 คู่ตรงข้ามกัน (ไฟ–ดิน, ลม–น้ำ) ตีปกติ ×1<br>ธาตุโจมตีมาจาก<b>อาวุธ</b> (ถ้าไม่มีอาวุธใช้ธาตุตัวละคร) ธาตุป้องกันคือธาตุ<b>ตัวละคร</b></p></div>
+    <div><h3>ธาตุประสาน</h3><p class="small mut">นับธาตุของ ตัวละคร เกราะ เครื่องราง อาวุธ (ไอเทมไม่มีธาตุ)</p>
+      <table><tr><th>ธาตุ</th><th>ตรงกัน 3 ชิ้น</th><th>ตรงกัน 4 ชิ้น</th></tr><tbody id="resT"></tbody></table>
+      <p class="small">เกราะธาตุเดียวกับตัวละคร ได้ HP เพิ่มอีก 10%</p></div>
+    <div><h3>วิธีแลกของระหว่างกลุ่ม</h3>
+      <ol class="small">
+        <li><b>แลกตรง 1 ต่อ 1</b> — ชิ้นต่อชิ้น ต่างหมวดได้ เช่น อาวุธแลกเกราะ</li>
+        <li><b>แลก 2 ต่อ 1</b> — ยอมให้ 2 ชิ้นเพื่อได้ชิ้นที่อยากได้มาก ฝึกการต่อรอง</li>
+        <li><b>ตัวละครสำรองเป็นค่าแลก</b> — ตัวละครเปล่าที่ไม่ได้ใช้ 2 ใบในกลุ่ม ใช้จ่ายแทนของได้</li>
+        <li><b>กระดานตลาด</b> — เขียนรหัสชิ้นที่อยากปล่อยและอยากได้บนกระดาน แล้วมาจับคู่กัน</li>
+      </ol>
+      <p class="small"><b>กติกาที่ใช้ในเว็บนี้:</b> เปิดตลาด 5 นาที ทีมหนึ่งรับของเข้ามาได้สูงสุด 2 ชิ้น ผู้ให้บอกรหัสลับของตัวเองกับผู้รับ ผู้รับกรอกในช่อง “รับของที่แลกมา” แล้วเลือกชิ้นที่ตกลงกัน ชิ้นที่ให้ไปแล้วห้ามใช้อีก สนามประลองของครูจะเตือนถ้ามีสองทีมใช้ชิ้นเดียวกัน หรือมีรหัสปลอม</p></div>
+    <div><h3>สูตรการต่อสู้</h3>
+      <p class="formula">ดาเมจ = ATK × 100 / (100 + DEF)<br>&nbsp;× ตัวคูณธาตุ × คริติคอล 1.6 × สุ่ม 0.9–1.1</p>
+      <ul class="small"><li>ใครมี SPD สูงได้ตีบ่อยกว่า (สะสมเกจถึง 100 แล้วได้ตี)</li><li>คริติคอลพื้นฐาน 5% หลบพื้นฐาน 0%</li><li>ไอเทมทำงานเองอัตโนมัติ ครั้งเดียวหรือตามเงื่อนไข</li><li>เกิน 80 การกระทำ ทีมที่เหลือ HP เป็น % มากกว่าชนะ</li></ul></div>
+    <div><h3>รูปแบบการแข่ง 10 ทีม</h3><ol class="small"><li>ระบบสวิส 3 รอบ (รอบละ 5 คู่ รวม 15 คู่ ประมาณ 15–20 นาที)</li><li>รอบต่อไปจับคู่ทีมคะแนนใกล้กันและไม่ซ้ำคู่เดิม (ปุ่ม “จับคู่รอบถัดไป”)</li><li>4 อันดับแรกเข้ารอบรองชนะเลิศและชิงชนะเลิศ</li></ol></div>
+    <div><h3>จากเกมสู่งานพิมพ์ 3D</h3>
+      <table><tr><th>ช่องในเกม</th><th>ชิ้นงาน 3D</th></tr>
+      <tr><td>ตัวละคร</td><td>ลำตัวหลัก มีรูหรือหมุดสำหรับเสียบชิ้นอื่น</td></tr>
+      <tr><td>ชุดเกราะ</td><td>ชิ้นสวมทับ ไหล่ใช้รูปทรงตามธาตุ</td></tr>
+      <tr><td>เครื่องราง</td><td>จี้หรือสัญลักษณ์ติดหน้าอก</td></tr>
+      <tr><td>อาวุธ</td><td>ชิ้นเสียบมือ ใช้แกนหนา ≥ 3 มม.</td></tr>
+      <tr><td>ไอเทม</td><td>ฐานตั้ง ช่วยให้โมเดลยืนได้และพิมพ์ง่าย</td></tr></table>
+      <p class="small">ภาษารูปทรง: <b style="color:#e04a2f">ไฟ</b> แหลม สามเหลี่ยม · <b style="color:#2f7fd1">น้ำ</b> โค้งมน วงกลม · <b style="color:#2fae8e">ลม</b> โค้งพลิ้ว เสี้ยว · <b style="color:#a8742f">ดิน</b> เหลี่ยม หนัก มั่นคง</p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">เกมนี้ทำงานในเบราว์เซอร์ทั้งหมด ไม่มีการส่งข้อมูลไปเซิร์ฟเวอร์ · <a href="#teacher">สำหรับครู</a></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/*ENGINE*/
+const EL={fire:{th:'ไฟ',c:'#e04a2f',l:'#ff9a6b',d:'#9c2a17'},wind:{th:'ลม',c:'#2fae8e',l:'#8fe6c9',d:'#16705a'},earth:{th:'ดิน',c:'#a8742f',l:'#e2b46a',d:'#6b4719'},water:{th:'น้ำ',c:'#2f7fd1',l:'#8cc3f5',d:'#1a4f8a'}};
+const ELS=['fire','wind','earth','water'];
+const BEATS={fire:'wind',wind:'earth',earth:'water',water:'fire'};
+const CATS={B:'ตัวละคร',A:'ชุดเกราะ',T:'เครื่องราง',W:'อาวุธ',I:'ไอเทม'};
+const BASES={
+ knight:{n:'อัศวินหิน',hp:440,atk:44,def:40,spd:10,w:30,head:'helm'},
+ sword:{n:'นักดาบพเนจร',hp:360,atk:52,def:30,spd:11,w:25,head:'band'},
+ hunter:{n:'นักล่าเงา',hp:320,atk:54,def:22,spd:13,w:22,head:'hood'},
+ mage:{n:'จอมเวทฝึกหัด',hp:315,atk:62,def:20,spd:12,w:22,head:'hat'},
+ brawler:{n:'นักมวยหมัดเหล็ก',hp:370,atk:48,def:26,spd:12,w:28,head:'spiky'},
+ guard:{n:'ผู้พิทักษ์ป่า',hp:410,atk:46,def:36,spd:10,w:29,head:'horns'}};
+const ARMS={
+ plate:{n:'เกราะเหล็กหนัก',def:24,hp:40,spd:-2},leather:{n:'เกราะหนังเดินทาง',def:12,hp:60,spd:1},
+ robe:{n:'เสื้อคลุมเวท',def:8,hp:40,spd:2},chain:{n:'เกราะโซ่',def:18,hp:50,spd:0},
+ scale:{n:'เกราะเกล็ดมังกร',def:16,hp:90,spd:-1},ninja:{n:'ชุดนินจา',def:10,hp:0,spd:3}};
+const WEAPS={
+ sword:{n:'ดาบยาว',atk:30,spd:0,v:'ฟันดาบ'},hammer:{n:'ค้อนยักษ์',atk:40,spd:-1,v:'ทุบค้อน'},
+ daggers:{n:'มีดคู่',atk:18,spd:3,v:'แทงมีดรัวๆ'},spear:{n:'หอกยาว',atk:24,spd:1,crit:5,v:'พุ่งหอก'},
+ bow:{n:'คันธนู',atk:22,spd:2,v:'ยิงธนู'},staff:{n:'คทาธาตุ',atk:34,spd:0,v:'ร่ายเวท'}};
+const TALS={
+ flame:{n:'จี้ใจกล้า',d:'ATK +15%'},orb:{n:'ลูกแก้วชีวา',d:'HP +15%'},fang:{n:'เขี้ยวมังกร',d:'คริติคอล +20%'},
+ feather:{n:'ขนนกเหิน',d:'SPD +12% หลบ +5%'},shell:{n:'เกล็ดเต่า',d:'DEF +25%'},eye:{n:'ดวงตาธาตุ',d:'ได้เปรียบธาตุตี ×1.6 และไม่เสียเปรียบธาตุ'}};
+const ITEMS={
+ potion:{n:'ยาฟื้นพลัง',d:'HP ต่ำกว่า 30% ฟื้น 35% (ครั้งเดียว)'},mirror:{n:'โล่กระจก',d:'สะท้อนดาเมจ 40% 3 ครั้งแรก'},
+ smoke:{n:'ระเบิดควัน',d:'หลบการโจมตี 2 ครั้งแรก'},rage:{n:'ม้วนคาถาโกรธา',d:'HP ต่ำกว่า 50% ATK +40%'},
+ phoenix:{n:'ขนนกฟีนิกซ์',d:'ล้มครั้งแรกฟื้น 20%'},coin:{n:'เหรียญนำโชค',d:'โจมตี 3 ครั้งแรกคริแน่นอน'}};
+const RES={fire:['ATK +20%','ATK +35%'],water:['ฟื้น HP 3% ทุกเทิร์น','ฟื้น HP 5% ทุกเทิร์น'],earth:['DEF +30% HP +10%','DEF +45% HP +15%'],wind:['SPD +12% หลบ +6%','SPD +20% หลบ +10%']};
+const DEF_OF={B:BASES,A:ARMS,T:TALS,W:WEAPS,I:ITEMS};
+const N=30;
+function xmur3(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^=h>>>16)>>>0}}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+const dealCache={};
+function deal(seed,n=30){const key=seed+'#'+n;
+ if(dealCache[key])return dealCache[key];
+ const r=mulberry(xmur3('deal:'+seed)());
+ const miss=shuffle(Array.from({length:n},(_,i)=>'ATWI'[i%4]),r);
+ const decks={};
+ const draw=cat=>{if(!decks[cat]||!decks[cat].length){const ts=Object.keys(DEF_OF[cat]);decks[cat]=shuffle(cat==='I'?ts.map(t=>({type:t})):ts.flatMap(t=>ELS.map(e=>({type:t,el:e}))),r)}return decks[cat].pop()};
+ const out=[];
+ for(let k=1;k<=n;k++){const id=String(k).padStart(3,'0'),s={};
+  for(const c of 'BATWI'){if(c!==miss[k-1]){s[c]={...draw(c),cat:c,code:id+c}}}
+  out.push(s)}
+ return dealCache[key]=out;
+}
+function pid(v){v=String(v||'').trim();if(!/^\d{1,3}$/.test(v))return null;const n=+v;return n>=1&&n<=N?String(n).padStart(3,'0'):null}
+function getItem(room,code){const m=/^(\d{3})([BATWI])$/.exec(String(code||'').trim().toUpperCase());if(!m)return null;const n=+m[1];if(n<1||n>N)return null;return deal(room)[n-1][m[2]]||null}
+function calc(sl){
+ const b=BASES[sl.B.type];let hp=b.hp,atk=b.atk,def=b.def,spd=b.spd,crit=5,dodge=0,adv=1.3,regen=0;const notes=[];
+ if(sl.W){const w=WEAPS[sl.W.type];atk+=w.atk;spd+=w.spd;crit+=w.crit||0}
+ if(sl.A){const a=ARMS[sl.A.type];def+=a.def;hp+=a.hp;spd+=a.spd;if(sl.A.el===sl.B.el){hp*=1.1;notes.push('เกราะธาตุตรงตัวละคร HP +10%')}}
+ const cnt={};for(const k of 'BATW')if(sl[k])cnt[sl[k].el]=(cnt[sl[k].el]||0)+1;
+ let rel=null,rn=0;for(const e in cnt)if(cnt[e]>rn){rn=cnt[e];rel=e}
+ const tier=rn>=4?2:rn>=3?1:0;
+ if(sl.T){const t=sl.T.type;if(t==='flame')atk*=1.15;if(t==='orb')hp*=1.15;if(t==='fang')crit+=20;if(t==='feather'){spd*=1.12;dodge+=5}if(t==='shell')def*=1.25;if(t==='eye')adv=1.6}
+ if(tier){if(rel==='fire')atk*=tier>1?1.35:1.2;if(rel==='earth'){def*=tier>1?1.45:1.3;hp*=tier>1?1.15:1.1}if(rel==='water')regen=tier>1?.05:.03;if(rel==='wind'){spd*=tier>1?1.2:1.12;dodge+=tier>1?10:6}}
+ return{hp:Math.round(hp),atk:Math.round(atk),def:Math.round(def),spd:Math.round(spd*10)/10,crit,dodge,adv,regen,attEl:sl.W?sl.W.el:sl.B.el,defEl:sl.B.el,res:tier?{el:rel,tier}:null,item:sl.I?sl.I.type:null,notes}
+}
+const pickR=(a,r)=>a[Math.floor(r()*a.length)];
+function sim(TA,TB,rand=Math.random){
+ const F=[TA,TB].map((t,i)=>{const s=calc(t.slots);return{i,name:t.name,s,hp:s.hp,max:s.hp,g:0,smoke:s.item==='smoke'?2:0,mirror:s.item==='mirror'?3:0,coin:s.item==='coin'?3:0,potion:s.item==='potion',phoenix:s.item==='phoenix',rage:false,verb:t.slots.W?WEAPS[t.slots.W.type].v:'ต่อย'}});
+ const ev=[],snap=()=>F.map(f=>Math.max(0,f.hp));let winner=null;
+ const push=(o)=>ev.push({...o,hp:snap()});
+ const fall=(f)=>{if(f.hp>0)return false;if(f.phoenix){f.phoenix=false;f.hp=Math.round(f.max*.2);push({k:'heal',t:f.i,n:f.hp,txt:`${f.name} ลุกขึ้นจากเถ้าถ่าน! ขนนกฟีนิกซ์ทำงาน`});return false}return true};
+ for(let act=0;act<80&&winner===null;act++){
+  while(F[0].g<100&&F[1].g<100){F[0].g+=F[0].s.spd;F[1].g+=F[1].s.spd}
+  const ai=F[0].g===F[1].g?(F[0].s.spd>=F[1].s.spd?0:1):(F[0].g>F[1].g?0:1);
+  const a=F[ai],d=F[1-ai];a.g-=100;
+  if(a.s.regen&&a.hp<a.max){const h=Math.min(a.max-a.hp,Math.round(a.max*a.s.regen));if(h>0){a.hp+=h;push({k:'heal',t:a.i,n:h,txt:`${a.name} มีน้ำวนรอบตัว ฟื้นพลัง`})}}
+  if(!a.rage&&a.s.item==='rage'&&a.hp<a.max*.5){a.rage=true;push({k:'buff',t:a.i,txt:`${a.name} อ่านม้วนคาถาโกรธา ตาแดงก่ำ! ATK +40%`})}
+  if(d.smoke>0){d.smoke--;push({k:'miss',a:a.i,t:d.i,txt:`${a.name} ${a.verb} แต่ ${d.name} โยนระเบิดควันหายตัวไปแล้ว`});continue}
+  if(rand()*100<d.s.dodge){push({k:'miss',a:a.i,t:d.i,txt:pickR([`${d.name} หลบได้แบบเท่ๆ เหมือนซ้อมหน้ากระจกมา`,`${d.name} เอี้ยวตัวหลบ ลมพัดผมปลิวนิดหน่อย`,`${a.name} ${a.verb} พลาด! โดนแต่อากาศ`],rand)});continue}
+  let crit=false;if(a.coin>0){a.coin--;crit=true}else crit=rand()*100<a.s.crit;
+  const mul=BEATS[a.s.attEl]===d.s.defEl?a.s.adv:BEATS[d.s.defEl]===a.s.attEl?(a.s.adv>1.5?1:.8):1;
+  const dmg=Math.max(1,Math.round(a.s.atk*(a.rage?1.4:1)*100/(100+d.s.def)*mul*(crit?1.6:1)*(.9+rand()*.2)));
+  d.hp-=dmg;
+  let txt=`${a.name} ${a.verb}ใส่ ${d.name} −${dmg}`;
+  if(crit)txt=pickR([`คริติคอล! ${a.name} ${a.verb}เข้าจุดที่ไม่ได้เตรียมใจ −${dmg}`,`คริติคอล! ${a.name} ${a.verb}เต็มแรง คนดูร้องโอ้โห −${dmg}`],rand);
+  if(mul>1)txt+=' (ธาตุได้เปรียบ!)';else if(mul<1)txt+=' (ธาตุเสียเปรียบ เบาไปหน่อย)';
+  push({k:'hit',a:a.i,t:d.i,n:dmg,crit,mul,txt});
+  if(d.mirror>0&&d.hp>0){d.mirror--;const r=Math.max(1,Math.round(dmg*.4));a.hp-=r;push({k:'hit',a:d.i,t:a.i,n:r,txt:`โล่กระจกของ ${d.name} สะท้อนกลับ! ${a.name} โดนเอง −${r}`})}
+  if(d.potion&&d.hp>0&&d.hp<d.max*.3){d.potion=false;const h=Math.round(d.max*.35);d.hp+=h;push({k:'heal',t:d.i,n:h,txt:`${d.name} ยกยาฟื้นพลังขึ้นดื่ม อึก อึก อึก`})}
+  if(fall(d)){winner=a.i;push({k:'ko',t:d.i,txt:pickR([`${d.name} ล้มลงนอนพักแบบไม่ได้ตั้งใจ`,`${d.name} หมดแรง ขอไปกินข้าวก่อน`,`${d.name} ล้มกลิ้งออกนอกเวที`],rand)});break}
+  if(fall(a)){winner=d.i;push({k:'ko',t:a.i,txt:`${a.name} โดนดาเมจตัวเองจนล้ม! พลาดแบบตำนาน`});break}
+ }
+ if(winner===null){winner=F[0].hp/F[0].max>=F[1].hp/F[1].max?0:1;push({k:'ko',t:1-winner,txt:'หมดเวลา! ตัดสินจาก HP ที่เหลือเป็นเปอร์เซ็นต์'})}
+ return{F,ev,winner};
+}
+
+/* ---- tokens ---- */
+const SHA_P=[];for(let n=2;SHA_P.length<64;n++)if(SHA_P.every(p=>n%p))SHA_P.push(n);
+const SHA_F=x=>((x-Math.floor(x))*4294967296)>>>0,SHA_K=SHA_P.map(p=>SHA_F(Math.cbrt(p))),SHA_H=SHA_P.slice(0,8).map(p=>SHA_F(Math.sqrt(p)));
+function sha256(m){const l=m.length,bl=((l+9+63)>>6)<<6,b=new Uint8Array(bl);b.set(m);b[l]=0x80;const dv=new DataView(b.buffer);dv.setUint32(bl-4,(l*8)>>>0);dv.setUint32(bl-8,Math.floor(l/536870912));
+ const W=new Uint32Array(64),H=SHA_H.slice();
+ for(let o=0;o<bl;o+=64){for(let i=0;i<16;i++)W[i]=dv.getUint32(o+i*4);
+  for(let i=16;i<64;i++){const a=W[i-15],c=W[i-2];W[i]=(W[i-16]+((a>>>7|a<<25)^(a>>>18|a<<14)^(a>>>3))+W[i-7]+((c>>>17|c<<15)^(c>>>19|c<<13)^(c>>>10)))>>>0}
+  let[a,bb,c,d,e,f,g,h]=H;
+  for(let i=0;i<64;i++){const t1=(h+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&f)^(~e&g))+SHA_K[i]+W[i])>>>0,t2=(((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+((a&bb)^(a&c)^(bb&c)))>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=bb;bb=a;a=(t1+t2)>>>0}
+  H[0]=(H[0]+a)>>>0;H[1]=(H[1]+bb)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0}
+ const out=new Uint8Array(32);H.forEach((v,i)=>{out[i*4]=v>>>24;out[i*4+1]=v>>>16&255;out[i*4+2]=v>>>8&255;out[i*4+3]=v&255});return out}
+const U8=s=>new TextEncoder().encode(s);
+function hmac(key,msg){let k=U8(key);if(k.length>64)k=sha256(k);const kp=new Uint8Array(64);kp.set(k);const ip=kp.map(x=>x^0x36),op=kp.map(x=>x^0x5c);
+ const inner=new Uint8Array(64+msg.length);inner.set(ip);inner.set(msg,64);const ih=sha256(inner);const o=new Uint8Array(96);o.set(op);o.set(ih,64);return sha256(o)}
+const B32='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function b32e(bytes){let bits=0,v=0,s='';for(const x of bytes){v=v<<8|x;bits+=8;while(bits>=5){s+=B32[v>>>(bits-5)&31];bits-=5}}if(bits)s+=B32[v<<(5-bits)&31];return s}
+function b32d(s){let bits=0,v=0;const o=[];for(const ch of s){const i=B32.indexOf(ch);if(i<0)return null;v=(v<<5|i)&0xffff;bits+=5;if(bits>=8){o.push(v>>>(bits-8)&255);bits-=8}}return new Uint8Array(o)}
+const cleanTok=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const fmtTok=t=>t.replace(/(.{4})(?=.)/g,'$1-');
+const seedTag=seed=>xmur3('tag:'+seed)()&255;
+const TYPES={};for(const c of 'BATWI')TYPES[c]=Object.keys(DEF_OF[c]);
+function makeToken(pass,seed,n,id){const s=deal(seed,n)[id-1],by=[id,seedTag(seed)];
+ for(const c of 'BATWI'){const it=s[c];by.push(!it?255:c==='I'?TYPES.I.indexOf(it.type):TYPES[c].indexOf(it.type)*4+ELS.indexOf(it.el))}
+ const p=new Uint8Array(by),m=hmac(pass,p);const all=new Uint8Array(10);all.set(p);all.set(m.slice(0,3),7);return b32e(all)}
+function readToken(raw){const t=cleanTok(raw);if(t.length!==16)return null;const b=b32d(t);if(!b||b.length!==10)return null;
+ const id=b[0],tag=b[1];if(id<1||id>99)return null;const items={};
+ for(let i=0;i<5;i++){const c='BATWI'[i],v=b[2+i];if(v===255)continue;
+  if(c==='I'){if(v>=TYPES.I.length)return null;items[c]={cat:c,type:TYPES.I[v]}}else{const ti=v>>2;if(ti>=TYPES[c].length)return null;items[c]={cat:c,type:TYPES[c][ti],el:ELS[v&3]}}
+  items[c].code=String(id).padStart(3,'0')+c;items[c].tok=t}
+ if(!items.B)return null;return{id,tag,items,tok:t,bytes:b}}
+function verifyTok(pass,r){const m=hmac(pass,r.bytes.slice(0,7));return m[0]===r.bytes[7]&&m[1]===r.bytes[8]&&m[2]===r.bytes[9]}
+const seedCheck=(pass,seed)=>b32e(hmac(pass,U8('check:'+seed)).slice(0,1)).slice(0,2);
+function parseTeam(line){const p=String(line).trim().split('|');if(p.length!==3)return null;
+ const toks=p[1].split(',').map(readToken);if(toks.length<3||toks.some(x=>!x))return null;
+ const slots={},bad=[];p[2].split('.').forEach(pk=>{const m=/^(\d)([BATWI])$/.exec(pk.trim());if(!m)return;const t=toks[+m[1]];const it=t&&t.items[m[2]];if(it&&!slots[m[2]])slots[m[2]]=it;else bad.push(pk)});
+ if(!slots.B)return null;return{name:p[0].trim()||'ไม่มีชื่อ',toks,members:toks.slice(0,3).map(t=>t.id),slots,bad,code:line.trim()}}
+/*UI*/
+/* ---- drawing ---- */
+function glyph(x,y,el,s=1){const c=EL[el]?EL[el].c:'#888',t=`transform="translate(${x} ${y}) scale(${s})"`;
+ if(el==='fire')return`<path ${t} d="M0 -9 C5 -3 7 1 5 5 A6 6 0 0 1 -5 5 C-7 1 -3 -2 -1 -5 C0 -2 2 -1 2 1 C3 -3 1 -6 0 -9Z" fill="${c}" stroke="#fff" stroke-width="1"/>`;
+ if(el==='water')return`<path ${t} d="M0 -9 C4 -3 7 1 7 4 A7 7 0 0 1 -7 4 C-7 1 -4 -3 0 -9Z" fill="${c}" stroke="#fff" stroke-width="1"/>`;
+ if(el==='wind')return`<path ${t} d="M-8 -2 C-8 -8 4 -9 6 -3 C7 1 2 3 -1 1 M-8 3 H6 C9 3 9 8 5 8" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`;
+ return`<path ${t} d="M-9 7 L-3 -6 L1 0 L4 -4 L9 7Z" fill="${c}" stroke="#fff" stroke-width="1"/>`}
+function shoulder(x,y,el,c,l){
+ if(el==='fire')return`<path d="M${x-13} ${y+8} L${x-9} ${y-12} L${x-3} ${y+1} L${x} ${y-16} L${x+4} ${y+1} L${x+10} ${y-11} L${x+13} ${y+8}Z" fill="${c}" stroke="${l}" stroke-width="1.5"/>`;
+ if(el==='water')return`<circle cx="${x}" cy="${y}" r="12" fill="${c}" stroke="${l}" stroke-width="1.5"/><circle cx="${x-3}" cy="${y-3}" r="4" fill="${l}" opacity=".7"/>`;
+ if(el==='wind')return`<path d="M${x-14} ${y+8} Q${x-8} ${y-18} ${x+14} ${y-9} Q${x+1} ${y-4} ${x+5} ${y+8}Z" fill="${c}" stroke="${l}" stroke-width="1.5"/>`;
+ return`<rect x="${x-13}" y="${y-11}" width="26" height="20" rx="2" fill="${c}" stroke="${l}" stroke-width="1.5"/><rect x="${x-8}" y="${y-15}" width="16" height="6" fill="${l}"/>`}
+function head(kind,x,y,c,d,side){
+ const f=side?1:0;
+ switch(kind){
+ case'helm':return`<path d="M${x-28} ${y+2} A28 30 0 0 1 ${x+28} ${y+2} L${x+28} ${y-2} Z" fill="#8d8a99"/><path d="M${x-28} ${y+2} A28 30 0 0 1 ${x+28} ${y+2}" fill="none" stroke="#5c5868" stroke-width="3"/><rect x="${x-4}" y="${y-30}" width="8" height="14" rx="3" fill="${c}"/>`;
+ case'band':return`<rect x="${x-27}" y="${y-14}" width="54" height="8" rx="4" fill="${c}"/><path d="M${x+(f?-24:24)} ${y-10} l${f?-16:14} 10 l${f?-2:-2} -12z" fill="${c}"/>`;
+ case'hood':return`<path d="M${x-31} ${y+10} Q${x-32} ${y-34} ${x} ${y-34} Q${x+32} ${y-34} ${x+31} ${y+10} Q${x+22} ${y-14} ${x} ${y-16} Q${x-22} ${y-14} ${x-31} ${y+10}Z" fill="${d}"/>`;
+ case'hat':return`<ellipse cx="${x}" cy="${y-16}" rx="38" ry="7" fill="${d}"/><path d="M${x-20} ${y-18} L${x+(f?-14:8)} ${y-66} L${x+20} ${y-18}Z" fill="${c}"/>`;
+ case'spiky':return`<path d="M${x-26} ${y-6} L${x-24} ${y-30} L${x-12} ${y-20} L${x-6} ${y-40} L${x+4} ${y-22} L${x+14} ${y-36} L${x+16} ${y-18} L${x+28} ${y-26} L${x+26} ${y-6} Q${x} ${y-20} ${x-26} ${y-6}Z" fill="#3b2f45"/>`;
+ default:return`<path d="M${x-20} ${y-18} Q${x-38} ${y-30} ${x-30} ${y-48} Q${x-28} ${y-32} ${x-12} ${y-26}Z M${x+20} ${y-18} Q${x+38} ${y-30} ${x+30} ${y-48} Q${x+28} ${y-32} ${x+12} ${y-26}Z" fill="#e8dcc0" stroke="#a89a7a" stroke-width="1.5"/><path d="M${x-26} ${y-10} Q${x} ${y-26} ${x+26} ${y-10}" stroke="${c}" stroke-width="6" fill="none"/>`}}
+function weapon(t,hx,hy,el){
+ const c=EL[el].c,l=EL[el].l;
+ switch(t){
+ case'sword':return`<rect x="${hx-3.5}" y="${hy-84}" width="7" height="74" fill="#e3e7ee" stroke="#9aa1ad"/><path d="M${hx-3.5} ${hy-84} L${hx} ${hy-96} L${hx+3.5} ${hy-84}Z" fill="#e3e7ee"/><rect x="${hx-13}" y="${hy-12}" width="26" height="6" rx="3" fill="${c}"/><rect x="${hx-2.5}" y="${hy-6}" width="5" height="14" fill="#5a3f2a"/>${glyph(hx,hy-52,el,.8)}`;
+ case'hammer':return`<rect x="${hx-3}" y="${hy-70}" width="6" height="86" fill="#7a5a3a"/><rect x="${hx-20}" y="${hy-90}" width="40" height="26" rx="4" fill="${c}" stroke="${l}" stroke-width="2"/>${glyph(hx,hy-77,el,.9)}`;
+ case'daggers':return`<path d="M${hx-2.5} ${hy-6} L${hx-2.5} ${hy-40} L${hx} ${hy-48} L${hx+2.5} ${hy-40} L${hx+2.5} ${hy-6}Z" fill="#e3e7ee" stroke="#9aa1ad"/><rect x="${hx-8}" y="${hy-8}" width="16" height="4" rx="2" fill="${c}"/>`;
+ case'spear':return`<rect x="${hx-2.5}" y="${hy-112}" width="5" height="150" fill="#8a6a45"/><path d="M${hx-8} ${hy-110} L${hx} ${hy-136} L${hx+8} ${hy-110}Z" fill="${c}" stroke="${l}" stroke-width="1.5"/><path d="M${hx-6} ${hy-104} h12" stroke="${l}" stroke-width="3"/>`;
+ case'bow':return`<path d="M${hx+4} ${hy-58} Q${hx+34} ${hy} ${hx+4} ${hy+58}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M${hx+4} ${hy-58} L${hx+4} ${hy+58}" stroke="#ddd" stroke-width="1.5"/>${glyph(hx+22,hy,el,.8)}`;
+ default:return`<rect x="${hx-3}" y="${hy-96}" width="6" height="120" fill="#6e4f8a"/><circle cx="${hx}" cy="${hy-104}" r="13" fill="${c}" stroke="${l}" stroke-width="3"/><circle cx="${hx-4}" cy="${hy-108}" r="4" fill="#fff" opacity=".7"/>`}}
+function tal(t,x,y,el){const c=EL[el].c,l=EL[el].l;
+ const cord=`<path d="M${x-12} ${y-26} L${x} ${y-8} L${x+12} ${y-26}" fill="none" stroke="#3b2f45" stroke-width="1.6"/>`;
+ const sh={flame:`<path d="M${x} ${y-12} C${x+9} ${y-2} ${x+8} ${y+10} ${x} ${y+10} C${x-8} ${y+10} ${x-9} ${y-2} ${x} ${y-12}Z"`,
+  orb:`<circle cx="${x}" cy="${y}" r="9"`,fang:`<path d="M${x-7} ${y-9} Q${x+10} ${y-6} ${x+2} ${y+12} Q${x+1} ${y-2} ${x-7} ${y-9}Z"`,
+  feather:`<path d="M${x} ${y-13} Q${x+10} ${y} ${x} ${y+12} Q${x-10} ${y} ${x} ${y-13}Z"`,shell:`<path d="M${x} ${y-10} L${x+9} ${y-5} L${x+9} ${y+5} L${x} ${y+10} L${x-9} ${y+5} L${x-9} ${y-5}Z"`,
+  eye:`<path d="M${x-12} ${y} Q${x} ${y-12} ${x+12} ${y} Q${x} ${y+12} ${x-12} ${y}Z"`}[t];
+ return cord+sh+` fill="${c}" stroke="${l}" stroke-width="2"/>`+(t==='eye'?`<circle cx="${x}" cy="${y}" r="3.5" fill="#22182b"/>`:'')}
+function standG(t){
+ const em={potion:`<path d="M96 236 h8 v4 l5 6 v6 h-18 v-6 l5 -6z" fill="#e8577a"/>`,mirror:`<circle cx="100" cy="244" r="8" fill="#cfe7f7" stroke="#7fa6c2" stroke-width="2"/>`,
+  smoke:`<path d="M90 248 a6 6 0 0 1 4 -10 a7 7 0 0 1 13 1 a5 5 0 0 1 3 9z" fill="#b9b3c2"/>`,rage:`<rect x="91" y="238" width="18" height="12" rx="2" fill="#e9d6a8"/><path d="M100 240 l3 4 h-2 l1 4 l-4 -5 h2z" fill="#e04a2f"/>`,
+  phoenix:`<path d="M100 236 Q110 244 100 252 Q104 244 100 236Z M100 236 Q90 244 100 252" fill="#f28a2f"/>`,coin:`<circle cx="100" cy="244" r="8" fill="#f2b134" stroke="#b07a10" stroke-width="2"/><text x="100" y="248" font-size="10" text-anchor="middle" fill="#7a5200">฿</text>`};
+ return`<ellipse cx="100" cy="250" rx="74" ry="9" fill="#00000022"/><path d="M28 236 v8 a72 10 0 0 0 144 0 v-8z" fill="#5d5466"/><ellipse cx="100" cy="236" rx="72" ry="11" fill="#8a8095"/>${t?em[t]:''}`}
+function doll(p,o={}){
+ const side=!!o.side,only=o.only||null,ghost=only&&only!=='B';
+ const b=BASES[p.B?p.B.type:'sword'],be=p.B&&!ghost?EL[p.B.el]:{c:'#cbc4d4',d:'#ada5b8',l:'#e6e1ec'};
+ const w=side?b.w*.7:b.w,skin=ghost?'#e3dde8':'#f1c7a0';
+ const has=k=>p[k]&&(!only||only===k);
+ let s='';
+ s+=(has('I')||!only||only==='B')?standG(has('I')?p.I.type:null):standG(null);
+ const ar=has('A')?ARMS[p.A.type]:null,ae=has('A')?EL[p.A.el]:null;
+ if(!side){
+  const lx=100-w*.5-7,rx=100+w*.5-7;
+  s+=`<rect x="${lx}" y="168" width="14" height="64" rx="5" fill="${be.d}"/><rect x="${rx}" y="168" width="14" height="64" rx="5" fill="${be.d}"/><rect x="${lx-3}" y="222" width="19" height="12" rx="4" fill="#3b2f45"/><rect x="${rx-2}" y="222" width="19" height="12" rx="4" fill="#3b2f45"/>`;
+  s+=`<rect x="${100-w-13}" y="112" width="13" height="58" rx="6" fill="${be.c}"/><rect x="${100+w}" y="112" width="13" height="58" rx="6" fill="${be.c}"/>`;
+  s+=`<rect x="${100-w}" y="106" width="${2*w}" height="68" rx="12" fill="${be.c}"/><rect x="${100-w}" y="164" width="${2*w}" height="7" fill="#3b2f45"/>`;
+  if(ar){const c=ae.c,l=ae.l,dk=ae.d,t=p.A.type;
+   const h=t==='robe'?118:t==='ninja'?44:60;
+   s+=`<rect x="${100-w-3}" y="104" width="${2*w+6}" height="${h}" rx="${t==='robe'?14:10}" fill="${c}"/><rect x="${100-w+2}" y="106" width="${2*w-4}" height="7" rx="3" fill="${l}" opacity=".6"/>`;
+   if(t==='plate')s+=`<path d="M${100-w+4} 132 H${100+w-4} M${100-w+4} 146 H${100+w-4}" stroke="${dk}" stroke-width="2"/>`;
+   if(t==='leather')s+=`<path d="M${100-w} 108 L${100+w} 160 M${100+w} 108 L${100-w} 160" stroke="${dk}" stroke-width="4"/>`;
+   if(t==='robe')s+=`<path d="M100 112 V220" stroke="${l}" stroke-width="3"/>`;
+   if(t==='chain')for(let yy=118;yy<160;yy+=8)for(let xx=100-w+6;xx<100+w-4;xx+=8)s+=`<circle cx="${xx}" cy="${yy}" r="2.6" fill="none" stroke="${dk}" stroke-width="1.3"/>`;
+   if(t==='scale')for(let yy=118;yy<160;yy+=9)s+=`<path d="M${100-w+2} ${yy} ${Array.from({length:Math.floor((2*w-4)/9)},()=> 'q4.5 7 9 0').join(' ')}" fill="none" stroke="${dk}" stroke-width="1.6"/>`;
+   if(t==='ninja')s+=`<path d="M${100-w} 110 L${100+w} 140" stroke="${dk}" stroke-width="7"/>`;
+   s+=shoulder(100-w-7,114,p.A.el,c,l)+shoulder(100+w+7,114,p.A.el,c,l);}
+  s+=`<circle cx="${100-w-6.5}" cy="172" r="7.5" fill="${skin}"/><circle cx="${100+w+6.5}" cy="172" r="7.5" fill="${skin}"/>`;
+  s+=`<rect x="92" y="96" width="16" height="12" fill="${skin}"/><circle cx="100" cy="76" r="27" fill="${skin}"/>`;
+  if(!ghost)s+=`<ellipse cx="90" cy="78" rx="3.4" ry="4.6" fill="#22182b"/><ellipse cx="110" cy="78" rx="3.4" ry="4.6" fill="#22182b"/><circle cx="91" cy="76.5" r="1.2" fill="#fff"/><circle cx="111" cy="76.5" r="1.2" fill="#fff"/><ellipse cx="84" cy="88" rx="5" ry="3" fill="#f28a8a" opacity=".5"/><ellipse cx="116" cy="88" rx="5" ry="3" fill="#f28a8a" opacity=".5"/><path d="M94 90 Q100 96 106 90" stroke="#22182b" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  s+=head(b.head,100,76,be.c,be.d,false);
+  if(ar&&p.A.type==='ninja')s+=`<rect x="76" y="86" width="48" height="12" rx="6" fill="${ae.d}"/>`;
+  if(has('T'))s+=tal(p.T.type,100,132,p.T.el);
+  if(has('W')){const hx=100+w+6.5;s+=weapon(p.W.type,p.W.type==='bow'?100-w-6.5-34:hx,172,p.W.el);if(p.W.type==='daggers')s+=weapon('daggers',100-w-6.5,172,p.W.el)}
+ }else{
+  s+=`<rect x="88" y="168" width="14" height="64" rx="5" fill="${be.d}"/><rect x="98" y="168" width="14" height="64" rx="5" fill="${be.c}"/><rect x="96" y="222" width="24" height="12" rx="4" fill="#3b2f45"/><rect x="86" y="222" width="22" height="12" rx="4" fill="#2a2132"/>`;
+  s+=`<rect x="${100-w}" y="106" width="${2*w}" height="68" rx="12" fill="${be.c}"/><rect x="${100-w}" y="164" width="${2*w}" height="7" fill="#3b2f45"/>`;
+  if(ar){const c=ae.c,l=ae.l,t=p.A.type,h=t==='robe'?118:t==='ninja'?44:60;s+=`<rect x="${100-w-3}" y="104" width="${2*w+6}" height="${h}" rx="10" fill="${c}"/><rect x="${100-w}" y="106" width="${2*w-2}" height="6" rx="3" fill="${l}" opacity=".6"/>`}
+  s+=`<rect x="92" y="96" width="16" height="12" fill="${skin}"/><circle cx="102" cy="76" r="26" fill="${skin}"/><path d="M127 74 l6 6 l-6 2z" fill="${skin}"/>`;
+  if(!ghost)s+=`<ellipse cx="116" cy="76" rx="3" ry="4.4" fill="#22182b"/><path d="M114 92 Q119 95 123 91" stroke="#22182b" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="92" cy="80" r="6" fill="#e6b089"/>`;
+  s+=head(b.head,102,76,be.c,be.d,true);
+  if(ar&&p.A.type==='ninja')s+=`<rect x="98" y="86" width="32" height="12" rx="6" fill="${ae.d}"/>`;
+  if(has('T'))s+=tal(p.T.type,100+w+2,134,p.T.el);
+  if(ar)s+=shoulder(100,114,p.A.el,ae.c,ae.l);
+  s+=`<rect x="94" y="110" width="13" height="40" rx="6" fill="${ar?ae.c:be.c}"/><rect x="98" y="142" width="34" height="12" rx="6" fill="${be.c}"/><circle cx="136" cy="148" r="7.5" fill="${skin}"/>`;
+  if(has('W'))s+=`<g transform="rotate(${p.W.type==='bow'?0:['spear','staff'].includes(p.W.type)?28:55} 136 148)">${weapon(p.W.type,p.W.type==='bow'?136:136,148,p.W.el)}</g>`;
+ }
+ return s;
+}
+function slotDesc(it){const D=DEF_OF[it.cat][it.type];
+ if(it.cat==='B')return[`HP ${D.hp} · ATK ${D.atk}`,`DEF ${D.def} · SPD ${D.spd}`];
+ if(it.cat==='A')return[`DEF +${D.def} · HP +${D.hp}`,`SPD ${D.spd>=0?'+':''}${D.spd}`];
+ if(it.cat==='W')return[`ATK +${D.atk} · SPD ${D.spd>=0?'+':''}${D.spd}`,D.crit?`คริติคอล +${D.crit}%`:'ธาตุโจมตีตามอาวุธ'];
+ return[D.d]}
+function card(it,btn,sel,traded){
+ const D=DEF_OF[it.cat][it.type],e=it.el?EL[it.el]:{c:'#6c6176',th:'ไม่มีธาตุ'};
+ const tag=btn?'button':'div';
+ return`<${tag} class="ic" style="--ec:${e.c}" ${btn?`data-code="${it.code}" aria-pressed="${!!sel}"`:''}><div class="hd" style="background:${e.c}"><span class="cat">${CATS[it.cat]}</span>${it.el?`<span>${e.th}</span>`:''}<b>${it.code}</b></div>
+ <svg class="pv" viewBox="0 0 200 260" aria-hidden="true">${doll({[it.cat]:it,...(it.cat!=='B'?{B:{type:'sword',el:'fire'}}:{})},{only:it.cat})}</svg>
+ <div class="bd"><div class="nm">${esc(D.n)} ${traded?'<span class="trade">แลกมา</span>':''}</div><ul>${slotDesc(it).map(x=>`<li>${x}</li>`).join('')}</ul></div></${tag}>`}
+
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const pad=n=>String(n).padStart(3,'0');
+let TCH=LS.get('teacher',{pass:'',seed:'',chk:'',n:30,room:'ม.2/1',base:'',roster:''});
+let ME=LS.get('me','');
+const unlocked=()=>!!(TCH.pass&&TCH.seed);
+const saveT=()=>LS.set('teacher',TCH);
+
+/* ---- link with token ---- */
+if(/^#s-/i.test(location.hash)){const r=readToken(location.hash.slice(3));if(r){ME=r.tok;LS.set('me',ME)}location.replace('#me')}
+
+/* ---- student: my items ---- */
+function renderMe(){const r=readToken(ME);$('meEmpty').classList.toggle('hide',!!r);$('meHas').classList.toggle('hide',!r);
+ if(!r)return;$('meTitle').textContent=`ของของฉัน · รหัส ${pad(r.id)}`;$('meTok').textContent=fmtTok(r.tok);
+ $('meCards').innerHTML='BATWI'.split('').filter(c=>r.items[c]).map(c=>card(r.items[c])).join('')}
+function openMe(){const r=readToken($('meIn').value);if(!r){$('meMsg').textContent='รหัสไม่ถูกต้อง ตรวจสอบอีกครั้ง (16 ตัวอักษร)';return}
+ ME=r.tok;LS.set('me',ME);$('meMsg').textContent='';$('meIn').value='';renderMe();renderTeam();who()}
+$('meGo').onclick=openMe;$('meIn').onkeydown=e=>{if(e.key==='Enter')openMe()};
+$('meOut').onclick=()=>{ME='';LS.del('me');LS.del('team2');T=freshT();renderMe();renderTeam();who()};
+
+/* ---- team builder (student) ---- */
+const freshT=()=>({name:'ทีมของเรา',f1:'',f2:'',traded:[],sel:{}});
+let T=LS.get('team2',freshT());
+$('tName').value=T.name;$('m2').value=T.f1?fmtTok(T.f1):'';$('m3').value=T.f2?fmtTok(T.f2):'';
+function members(){return[ME,T.f1,T.f2].map(readToken)}
+function poolItems(){const ms=members(),own=[],map={};ms.forEach(m=>{if(m)'BATWI'.split('').forEach(c=>{if(m.items[c]){own.push(m.items[c]);map[m.items[c].code]=m.items[c]}})});
+ const tr=[];T.traded.forEach(x=>{const r=readToken(x.tok);const it=r&&r.items[x.cat];if(it){tr.push(it);map[it.code]=it}});return{own,tr,map}}
+function teamCode(){const ms=members();if(ms.some(m=>!m))return'';const list=ms.map(m=>m.tok);
+ const{map}=poolItems();const picks=[];for(const c of 'BATWI'){const it=map[T.sel[c]];if(!it)continue;if(!list.includes(it.tok))list.push(it.tok);picks.push(list.indexOf(it.tok)+c)}
+ return`${T.name.replace(/[|,.]/g,' ')}|${list.join(',')}|${picks.join('.')}`}
+function renderTeam(){
+ const me=readToken(ME);$('m1').value=me?fmtTok(me.tok):'ยังไม่ได้เปิดของ';
+ const{own,tr,map}=poolItems();
+ for(const c in T.sel)if(!map[T.sel[c]])delete T.sel[c];
+ $('pool').innerHTML=!me?'<p class="note">ไปที่หน้า “ของของฉัน” แล้วเปิดของด้วยรหัสลับก่อน</p>':'BATWI'.split('').map(c=>{const list=[...own.filter(i=>i.cat===c),...tr.filter(i=>i.cat===c)];
+  if(!list.length)return`<div class="grp"><h3>${CATS[c]}</h3><p class="mut small">กลุ่มนี้ไม่มี${CATS[c]} ลองแลกจากกลุ่มอื่น</p></div>`;
+  return`<div class="grp"><h3>${CATS[c]}</h3><div class="cards">${list.map(i=>card(i,true,T.sel[c]===i.code,tr.includes(i))).join('')}</div></div>`}).join('');
+ $('trList').innerHTML=T.traded.map((x,i)=>{const r=readToken(x.tok),it=r&&r.items[x.cat];return it?`<span class="chip">${esc(DEF_OF[x.cat][it.type].n)} จาก ${pad(r.id)}<button data-rm="${i}" aria-label="เอาออก">×</button></span>`:''}).join('');
+ const sl={};for(const c in T.sel)sl[c]=map[T.sel[c]];$('sName').textContent=T.name||'ทีม';
+ $('sDoll').innerHTML=sl.B?doll(sl):'<text x="100" y="130" text-anchor="middle" fill="currentColor" font-size="14">เลือกตัวละครก่อน</text>';
+ if(sl.B){const st=calc(sl);
+  $('sStats').innerHTML=[['HP',st.hp],['ATK',st.atk],['DEF',st.def],['SPD',st.spd],['คริ',st.crit+'%'],['หลบ',st.dodge+'%']].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
+  $('sRes').innerHTML=(st.res?`<div class="res" style="background:${EL[st.res.el].c}">ธาตุประสาน${EL[st.res.el].th} ${st.res.tier===2?'4':'3'} ชิ้น: ${RES[st.res.el][st.res.tier-1]}</div>`:'<div class="small mut">ยังไม่มีธาตุประสาน (ต้องธาตุเดียวกัน 3 ชิ้นขึ้นไป)</div>')+st.notes.map(n=>`<div class="small">${n}</div>`).join('')+`<div class="small mut">โจมตีด้วยธาตุ${EL[st.attEl].th} · ป้องกันด้วยธาตุ${EL[st.defEl].th}</div>`;
+ }else{$('sStats').innerHTML='';$('sRes').innerHTML=''}
+ $('sSlots').innerHTML='BATWI'.split('').map(c=>`<li><span>${CATS[c]}</span><span>${sl[c]?esc(DEF_OF[c][sl[c].type].n)+' '+(sl[c].el?EL[sl[c].el].th:''):'—'}</span></li>`).join('');
+ const code=sl.B?teamCode():'';$('sCode').textContent=code||'ใส่รหัสเพื่อนให้ครบ 2 คน และเลือกตัวละครก่อน';$('sCopy').disabled=!code;
+ renderDesign(sl);LS.set('team2',T)}
+function renderDesign(sl){
+ if(!sl.B){$('dcard').innerHTML='<p>เลือกชิ้นส่วนเพื่อสร้างการ์ดออกแบบ</p>';return}
+ const rows='BATWI'.split('').map(c=>{const it=sl[c];if(!it)return'';const D=DEF_OF[c][it.type];
+  const tip={B:'ลำตัวหลัก ทำรูหรือหมุดไว้เสียบชิ้นอื่น',A:`ชิ้นสวมทับ ไหล่ใช้รูปทรงแบบ${it.el?EL[it.el].th:''}`,T:'จี้ติดหน้าอก หนาอย่างน้อย 2 มม.',W:'ชิ้นเสียบมือ แกนหนา ≥ 3 มม. เลี่ยงส่วนยื่นเกิน 45°',I:'ฐานตั้ง กว้างกว่าตัวละคร ช่วยให้ยืนได้'}[c];
+  return`<tr><td>${CATS[c]}</td><td>${esc(D.n)}${it.el?' · '+EL[it.el].th:''}</td><td>${tip}</td></tr>`}).join('');
+ $('dcard').innerHTML=`<div class="row" style="justify-content:space-between"><h3>การ์ดออกแบบ 3D: ${esc(T.name)}</h3><span class="small" style="color:#695d73">ใช้เป็นภาพอ้างอิงใน Tinkercad / Blender · กด Ctrl+P เพื่อพิมพ์หรือบันทึก PDF</span></div>
+ <div class="vw" style="margin-top:12px"><figure><svg viewBox="0 0 200 260">${doll(sl)}</svg><figcaption>ด้านหน้า (Front)</figcaption></figure><figure><svg viewBox="0 0 200 260">${doll(sl,{side:true})}</svg><figcaption>ด้านข้าง (Side)</figcaption></figure></div>
+ <table><tr><th>ช่อง</th><th>ชิ้นส่วน</th><th>แนวทางขึ้นโมเดล</th></tr>${rows}</table>
+ <p class="small" style="margin:10px 0 0">ขนาดแนะนำ: สูงรวมฐาน 8–10 ซม. · ผนังหนาอย่างน้อย 1.2 มม. · แยกพิมพ์ทีละชิ้นแล้วประกอบ</p>`}
+$('tLoad').onclick=()=>{const me=readToken(ME);if(!me){$('tMsg').textContent='เปิดของของตัวเองก่อน';return}
+ const a=readToken($('m2').value),b=readToken($('m3').value);
+ if(!a||!b){$('tMsg').textContent='รหัสลับของเพื่อนไม่ถูกต้อง';return}
+ if(new Set([me.id,a.id,b.id]).size<3){$('tMsg').textContent='รหัสสมาชิกซ้ำกัน';return}
+ if(a.tag!==me.tag||b.tag!==me.tag){$('tMsg').textContent='รหัสของเพื่อนมาจากการสุ่มคนละรอบ ขอรหัสใหม่จากครู';return}
+ T.f1=a.tok;T.f2=b.tok;T.sel={B:me.items.B.code};T.traded=T.traded.filter(x=>{const r=readToken(x.tok);return r&&![me.id,a.id,b.id].includes(r.id)});
+ $('m2').value=fmtTok(a.tok);$('m3').value=fmtTok(b.tok);$('tMsg').textContent='';renderTeam()};
+$('tName').oninput=()=>{T.name=$('tName').value.trim();renderTeam()};
+$('pool').onclick=e=>{const b=e.target.closest('[data-code]');if(!b)return;const{map}=poolItems(),it=map[b.dataset.code];if(!it)return;
+ if(T.sel[it.cat]===it.code){if(it.cat!=='B')delete T.sel[it.cat]}else T.sel[it.cat]=it.code;renderTeam()};
+$('trAdd').onclick=()=>{const r=readToken($('trIn').value),ms=members().filter(Boolean);$('trGive').innerHTML='';
+ if(!r){$('trMsg').textContent='รหัสลับไม่ถูกต้อง';return}
+ if(ms.some(m=>m.id===r.id)){$('trMsg').textContent='คนนี้อยู่ในกลุ่มเราอยู่แล้ว';return}
+ if(ms[0]&&r.tag!==ms[0].tag){$('trMsg').textContent='รหัสนี้มาจากการสุ่มคนละรอบ';return}
+ $('trMsg').textContent=`ของของรหัส ${pad(r.id)} เลือกชิ้นที่ตกลงแลก`;
+ $('trGive').innerHTML='BATWI'.split('').filter(c=>r.items[c]).map(c=>{const it=r.items[c];return`<button data-tok="${r.tok}" data-cat="${c}">รับ${CATS[c]}: ${esc(DEF_OF[c][it.type].n)}${it.el?' '+EL[it.el].th:''}</button>`}).join('')};
+$('trGive').onclick=e=>{const b=e.target.closest('[data-tok]');if(!b)return;
+ if(T.traded.length>=2){$('trMsg').textContent='รับของได้สูงสุด 2 ชิ้น';return}
+ if(T.traded.some(x=>x.tok===b.dataset.tok&&x.cat===b.dataset.cat)){$('trMsg').textContent='รับชิ้นนี้ไปแล้ว';return}
+ T.traded.push({tok:b.dataset.tok,cat:b.dataset.cat});$('trGive').innerHTML='';$('trIn').value='';$('trMsg').textContent='รับของแล้ว';renderTeam()};
+$('trList').onclick=e=>{const i=e.target.dataset.rm;if(i===undefined)return;T.traded.splice(+i,1);renderTeam()};
+$('sCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('sCode').textContent);$('sCopy').textContent='คัดลอกแล้ว'}catch(e){$('sCopy').textContent='คัดลอกไม่ได้ ให้กดค้างที่รหัสแล้วคัดลอกเอง'}setTimeout(()=>$('sCopy').textContent='คัดลอกรหัสทีม',2000)};
+
+/* ---- teacher ---- */
+const rndSeed=()=>{const a=new Uint8Array(6);crypto.getRandomValues(a);return Array.from(a,x=>B32[x&31]).join('')};
+const N_=()=>Math.max(3,Math.min(60,+TCH.n||30));
+const base=()=>(TCH.base||location.href.split('#')[0]).trim();
+const link=(id)=>`${base()}#s-${makeToken(TCH.pass,TCH.seed,N_(),id)}`;
+function roster(){const m={};String(TCH.roster||'').split('\n').forEach(l=>{const p=l.split(/[,\t]/).map(s=>s.trim());const id=+p[0];if(id>=1&&id<=99)m[id]={name:p[1]||'',email:p[2]||''}});return m}
+function renderTeacher(){
+ $('tLock').classList.toggle('hide',unlocked());$('tPanel').classList.toggle('hide',!unlocked());
+ if(!unlocked())return;
+ $('tSeed').textContent=`${TCH.seed}-${seedCheck(TCH.pass,TCH.seed)}`;$('tSeedMsg').textContent=`ใช้คู่กับจำนวนนักเรียน ${N_()} คน`;$('tRoom').value=TCH.room;$('tN').value=N_();$('tBase').value=TCH.base;$('tRoster').value=TCH.roster;
+ const R=roster(),D=deal(TCH.seed,N_());
+ $('tOv').innerHTML=D.map((s,i)=>{const id=i+1,tok=makeToken(TCH.pass,TCH.seed,N_(),id),r=R[id]||{};
+  const dots='BATWI'.split('').filter(c=>s[c]).map(c=>{const it=s[c];return`<span class="dot" style="background:${it.el?EL[it.el].c:'#6c6176'}">${esc(DEF_OF[c][it.type].n)}</span>`}).join('');
+  const body=`สวัสดี ${r.name||'นักเรียน'} (รหัส ${pad(id)})\n\nเปิดลิงก์นี้เพื่อดูชิ้นส่วนของคุณในเกมศึกประกอบร่าง 4 ธาตุ:\n${link(id)}\n\nรหัสลับของคุณ: ${fmtTok(tok)}\nให้รหัสลับนี้กับเพื่อนในกลุ่มเท่านั้น`;
+  const mail=r.email?`<a class="btn ghost lk" href="mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('รหัสลับเกมศึกประกอบร่าง 4 ธาตุ')}&body=${encodeURIComponent(body)}">อีเมล</a>`:'';
+  return`<tr><td>${pad(id)}</td><td>${esc(r.name||'—')}</td><td>${dots}</td><td class="tokv">${fmtTok(tok)}</td><td><div class="row"><button class="btn ghost lk" data-cp="${id}">คัดลอกลิงก์</button>${mail}</div></td></tr>`}).join('')}
+$('tUnlock').onclick=()=>{const p=$('tPass').value;if(p.length<6){$('tLockMsg').textContent='รหัสผ่านต้องยาวอย่างน้อย 6 ตัว';return}
+ if(TCH.seed&&TCH.chk&&seedCheck(p,TCH.seed)!==TCH.chk){$('tLockMsg').textContent='รหัสผ่านไม่ตรงกับชุดของที่บันทึกไว้ในเครื่องนี้';return}
+ TCH.pass=p;if(!TCH.seed)TCH.seed=rndSeed();TCH.chk=seedCheck(p,TCH.seed);saveT();$('tPass').value='';$('tLockMsg').textContent='';boot()};
+$('tLockBtn').onclick=()=>{TCH.pass='';saveT();boot();location.hash='#teacher'};
+$('tDeal').onclick=()=>{const b=$('tDeal');if(!b.dataset.c){b.dataset.c=1;b.textContent='กดอีกครั้งเพื่อยืนยันการสุ่มใหม่';setTimeout(()=>{delete b.dataset.c;b.textContent='สุ่มแจกของใหม่'},4000);return}
+ delete b.dataset.c;b.textContent='สุ่มแจกของใหม่';TCH.seed=rndSeed();TCH.chk=seedCheck(TCH.pass,TCH.seed);saveT();$('slips').innerHTML='';$('tSeedMsg').textContent='สุ่มใหม่แล้ว';boot()};
+$('tRestoreGo').onclick=()=>{const m=/^([A-Z2-9]{6})-?([A-Z2-9]{2})$/.exec(String($('tRestore').value).toUpperCase().trim());
+ if(!m){$('tSeedMsg').textContent='รูปแบบไม่ถูกต้อง';return}if(seedCheck(TCH.pass,m[1])!==m[2]){$('tSeedMsg').textContent='รหัสชุดของไม่ตรงกับรหัสผ่านครู';return}
+ TCH.seed=m[1];TCH.chk=m[2];saveT();$('tRestore').value='';$('tSeedMsg').textContent='กู้คืนแล้ว';boot()};
+$('tRoom').onchange=()=>{TCH.room=$('tRoom').value.trim();saveT()};
+$('tN').onchange=()=>{TCH.n=N_.call(null,TCH.n=+$('tN').value);saveT();renderTeacher()};
+$('tBase').onchange=()=>{let v=$('tBase').value.trim();if(v&&!/^https?:\/\//.test(v))v='https://'+v;TCH.base=v;saveT();renderTeacher()};
+$('tRoster').onchange=()=>{TCH.roster=$('tRoster').value;saveT();renderTeacher()};
+$('tOv').onclick=async e=>{const b=e.target.closest('[data-cp]');if(!b)return;try{await navigator.clipboard.writeText(link(+b.dataset.cp));b.textContent='คัดลอกแล้ว'}catch(err){b.textContent='คัดลอกไม่ได้'}setTimeout(()=>b.textContent='คัดลอกลิงก์',1800)};
+$('tCsv').onclick=async()=>{const R=roster(),q=s=>`"${String(s).replace(/"/g,'""')}"`;
+ const rows=['รหัส,ชื่อ,อีเมล,ลิงก์,รหัสลับ'].concat(Array.from({length:N_()},(_,i)=>{const id=i+1,r=R[id]||{};return[pad(id),r.name||'',r.email||'',link(id),fmtTok(makeToken(TCH.pass,TCH.seed,N_(),id))].map(q).join(',')}));
+ try{await navigator.clipboard.writeText(rows.join('\n'));$('tCsvMsg').textContent='คัดลอก CSV แล้ว วางลง Google Sheets แล้วใช้ Mail Merge ส่งได้'}catch(e){$('tCsvMsg').textContent='คัดลอกไม่ได้ในเบราว์เซอร์นี้'}};
+$('tSlips').onclick=()=>{const R=roster();
+ $('slips').innerHTML=Array.from({length:N_()},(_,i)=>{const id=i+1,r=R[id]||{};return`<div class="slip"><div class="q" id="q${id}"></div><div><b>${esc(r.name||'รหัส '+pad(id))}</b><small>${esc(TCH.room)} · รหัส ${pad(id)}</small><span class="tokv">${fmtTok(makeToken(TCH.pass,TCH.seed,N_(),id))}</span><small>สแกนเพื่อเปิดของ หรือกรอกรหัสลับในหน้าเว็บ · ให้รหัสนี้กับเพื่อนในกลุ่มเท่านั้น</small></div></div>`}).join('');
+ for(let id=1;id<=N_();id++){const el=$('q'+id);try{new QRCode(el,{text:link(id),width:192,height:192,correctLevel:QRCode.CorrectLevel.M})}catch(e){el.innerHTML='<small>โหลด QR ไม่ได้</small>'}}
+ document.body.classList.add('p-slips');setTimeout(()=>{try{window.print()}catch(e){}},400)};
+window.addEventListener('afterprint',()=>document.body.classList.remove('p-slips'));
+
+/* ---- arena ---- */
+const aKey=()=>'arena:'+TCH.seed;
+let A={teams:[],res:[]};
+const saveA=()=>LS.set(aKey(),A);
+function validate(){
+ const tag=seedTag(TCH.seed),use={},mem={};const P=A.teams.map(t=>parseTeam(t));
+ P.forEach((p,i)=>{if(!p)return;Object.values(p.slots).forEach(it=>(use[it.code]=use[it.code]||new Set()).add(i));p.members.forEach(m=>(mem[m]=mem[m]||new Set()).add(i))});
+ return P.map((p,i)=>{if(!p)return{p:null,w:['รหัสทีมไม่ถูกต้อง']};const w=[];
+  const fake=p.toks.filter(t=>!verifyTok(TCH.pass,t)).map(t=>pad(t.id));if(fake.length)w.push('รหัสลับปลอมหรือพิมพ์ผิด: '+fake.join(' '));
+  if(p.toks.some(t=>t.tag!==tag))w.push('มีรหัสจากการสุ่มรอบเก่า');
+  if(new Set(p.members).size<3)w.push('สมาชิกซ้ำกันในทีม');
+  if(p.bad.length)w.push('เลือกชิ้นไม่ถูกต้อง: '+p.bad.join(' '));
+  const foreign=Object.values(p.slots).filter(it=>!p.members.includes(+it.code.slice(0,3)));if(foreign.length>2)w.push(`ใช้ของแลกมา ${foreign.length} ชิ้น (เกิน 2)`);
+  const dup=Object.values(p.slots).filter(it=>use[it.code].size>1).map(it=>it.code);if(dup.length)w.push('ชิ้นซ้ำกับทีมอื่น: '+dup.join(' '));
+  const dm=p.members.filter(m=>mem[m].size>1).map(pad);if(dm.length)w.push('สมาชิกอยู่หลายทีม: '+dm.join(' '));
+  return{p,w,foreign:foreign.length}})}
+function renderArena(){if(!unlocked())return;
+ const V=validate();
+ $('tlist').innerHTML=V.map((v,i)=>`<li><div class="row" style="justify-content:space-between"><b>${v.p?esc(v.p.name):'—'}</b><button class="btn ghost" data-del="${i}" style="min-height:36px;padding:2px 10px">ลบ</button></div>
+  <div class="small mut">${v.p?'สมาชิก '+v.p.members.map(pad).join(', ')+(v.foreign?` · ของแลกมา ${v.foreign} ชิ้น`:''):esc(A.teams[i].slice(0,60))}</div>${v.w.length?v.w.map(x=>`<div class="warn">⚠ ${esc(x)}</div>`).join(''):'<div class="ok">✓ ผ่านการตรวจ</div>'}</li>`).join('')||'<li class="mut">ยังไม่มีทีม</li>';
+ const opts=V.map((v,i)=>v.p?`<option value="${i}">${esc(v.p.name)}</option>`:'').join('');
+ const a=$('selA').value,b=$('selB').value;$('selA').innerHTML=opts;$('selB').innerHTML=opts;
+ if(a!=='')$('selA').value=a;if(b!=='')$('selB').value=b;else if($('selB').options.length>1)$('selB').selectedIndex=1;
+ const sc={};V.forEach(v=>{if(v.p)sc[v.p.name]={w:0,l:0}});A.res.forEach(r=>{if(sc[r.w])sc[r.w].w++;if(sc[r.l])sc[r.l].l++});
+ $('std').innerHTML=Object.entries(sc).sort((x,y)=>y[1].w-x[1].w||x[1].l-y[1].l).map(([n,s])=>`<tr><td>${esc(n)}</td><td class="n">${s.w}</td><td class="n">${s.l}</td></tr>`).join('')||'<tr><td colspan="3" class="mut">ยังไม่มีผล</td></tr>';
+ saveA();if(!busy)idle()}
+function sample(){const n=N_(),D=deal(TCH.seed,n),nm=['ไฟลุก','คลื่นยักษ์','หินผา','ลมกรด'];const out=[];
+ for(let g=0;g<4&&g*3+3<=n;g++){const ids=[g*3+1,g*3+2,g*3+3],toks=ids.map(id=>makeToken(TCH.pass,TCH.seed,n,id));
+  const items=ids.flatMap((id,k)=>'BATWI'.split('').map(c=>D[id-1][c]&&{...D[id-1][c],k}).filter(Boolean));
+  const b=items.filter(x=>x.cat==='B').sort((x,y)=>calcB(y)-calcB(x))[0];
+  const pk=[b.k+'B'];for(const c of 'ATWI'){const l=items.filter(x=>x.cat===c);const it=l.find(x=>x.el===b.el)||l[0];if(it)pk.push(it.k+c)}
+  out.push(`ทีม${nm[g]} (ตัวอย่าง)|${toks.join(',')}|${pk.join('.')}`)}return out}
+const calcB=x=>{const d=BASES[x.type];return d.hp/10+d.atk+d.def+d.spd*3};
+$('bAdd').onclick=()=>{$('tIn').value.split('\n').map(s=>s.trim()).filter(Boolean).forEach(l=>{if(!A.teams.includes(l))A.teams.push(l)});$('tIn').value='';renderArena()};
+$('bSample').onclick=()=>{sample().forEach(l=>{if(!A.teams.includes(l))A.teams.push(l)});renderArena()};
+$('bClear').onclick=()=>{if($('bClear').dataset.c){A={teams:[],res:[]};$('pairs').innerHTML='';delete $('bClear').dataset.c;$('bClear').textContent='ล้างทั้งหมด';renderArena()}else{$('bClear').dataset.c=1;$('bClear').textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{delete $('bClear').dataset.c;$('bClear').textContent='ล้างทั้งหมด'},3000)}};
+$('tlist').onclick=e=>{const i=e.target.dataset.del;if(i===undefined)return;A.teams.splice(+i,1);renderArena()};
+$('bSwiss').onclick=()=>{const V=validate().filter(v=>v.p),sc={};V.forEach(v=>sc[v.p.name]=0);A.res.forEach(r=>{if(r.w in sc)sc[r.w]++});
+ const met=new Set(A.res.map(r=>[r.w,r.l].sort().join('|')));const order=V.map(v=>v.p.name).sort((a,b)=>sc[b]-sc[a]||Math.random()-.5);const pairs=[],left=[...order];
+ while(left.length>1){const a=left.shift();let j=left.findIndex(b=>!met.has([a,b].sort().join('|')));if(j<0)j=0;pairs.push([a,left.splice(j,1)[0]])}
+ $('pairs').innerHTML=pairs.map(([a,b])=>`<button class="btn ghost small" data-pa="${esc(a)}" data-pb="${esc(b)}">${esc(a)} vs ${esc(b)}</button>`).join('')+(left.length?`<span class="small mut">${esc(left[0])} ได้บาย</span>`:'')};
+$('pairs').onclick=e=>{const b=e.target.closest('[data-pa]');if(!b)return;const V=validate();const ia=V.findIndex(v=>v.p&&v.p.name===b.dataset.pa),ib=V.findIndex(v=>v.p&&v.p.name===b.dataset.pb);$('selA').value=ia;$('selB').value=ib;idle();$('stage').scrollIntoView({behavior:'smooth'})};
+let busy=false,speed=1,timer=null,cur=null;
+function fighter(el,t,i,hp,max){const pct=Math.max(0,hp/max*100);
+ el.innerHTML=`<h3>${esc(t.name)}</h3><div class="hp${pct<30?' low':''}"><i style="width:${pct}%"></i></div><div class="hpt">${Math.max(0,hp)} / ${max} HP</div><svg viewBox="0 0 200 260" aria-hidden="true">${i?`<g transform="translate(200 0) scale(-1 1)">${doll(t.slots)}</g>`:doll(t.slots)}</svg>`}
+function teamsSel(){const V=validate(),a=V[+$('selA').value],b=V[+$('selB').value];return a&&b&&a.p&&b.p?[a.p,b.p]:null}
+function idle(){const ts=teamsSel();if(!ts){$('fA').innerHTML='<p class="mut">เพิ่มทีมอย่างน้อย 2 ทีม</p>';$('fB').innerHTML='';return}
+ ts.forEach((t,i)=>{const s=calc(t.slots);fighter($(i?'fB':'fA'),t,i,s.hp,s.hp)});$('log').innerHTML=`<li>${esc(ts[0].name)} พบกับ ${esc(ts[1].name)} — กด “เริ่มประลอง”</li>`;const w=$('stage').querySelector('.win');if(w)w.remove()}
+function step(){const e=cur.ev[cur.k++];if(!e)return finish();
+ const ts=cur.ts;[0,1].forEach(i=>{const f=$(i?'fB':'fA');const pct=Math.max(0,e.hp[i]/cur.F[i].max*100);f.querySelector('.hp i').style.width=pct+'%';f.querySelector('.hp').classList.toggle('low',pct<30);f.querySelector('.hpt').textContent=`${e.hp[i]} / ${cur.F[i].max} HP`});
+ const tg=$(e.t?'fB':'fA');
+ if(e.k==='hit'){const at=$(e.a?'fB':'fA').querySelector('svg');at.classList.remove('lunge-l','lunge-r');void at.offsetWidth;at.classList.add(e.a?'lunge-r':'lunge-l');const s=tg.querySelector('svg');s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit');pop(tg,`−${e.n}${e.crit?'!':''}`,e.crit?'#f2b134':e.mul>1?'#ff7a5c':'#fff')}
+ if(e.k==='heal')pop(tg,`+${e.n}`,'#7be08f');if(e.k==='miss')pop(tg,'หลบ!','#9fd3ff');if(e.k==='buff')pop(tg,'โกรธ!','#ff7a5c');
+ const li=document.createElement('li');li.textContent=e.txt;$('log').prepend(li);
+ timer=setTimeout(step,(e.k==='ko'?600:1000)/speed)}
+function pop(el,t,c){const d=document.createElement('div');d.className='pop';d.textContent=t;d.style.color=c;el.appendChild(d);setTimeout(()=>d.remove(),1000)}
+function finish(){clearTimeout(timer);busy=false;$('bStart').disabled=false;const w=cur.ts[cur.winner],l=cur.ts[1-cur.winner];
+ A.res.push({w:w.name,l:l.name});saveA();const d=document.createElement('div');d.className='win';d.innerHTML=`<div>${esc(w.name)}<br>ชนะ!</div>`;$('stage').appendChild(d);d.onclick=()=>d.remove();
+ const li=document.createElement('li');li.textContent=`ผล: ${w.name} ชนะ ${l.name}`;$('log').prepend(li);renderArena()}
+$('bStart').onclick=()=>{const ts=teamsSel();if(!ts||busy)return;if(+$('selA').value===+$('selB').value){$('log').innerHTML='<li>เลือกทีมที่ต่างกัน</li>';return}
+ idle();$('log').innerHTML='';const r=sim(ts[0],ts[1]);cur={...r,ts,k:0};busy=true;$('bStart').disabled=true;step()};
+$('bSkip').onclick=()=>{if(!busy)return;clearTimeout(timer);while(cur.k<cur.ev.length-1)cur.k++;step()};
+$('bSpeed').onclick=()=>{speed=speed===1?2:speed===2?4:1;$('bSpeed').textContent=`ความเร็ว ${speed}×`};
+$('selA').onchange=$('selB').onchange=()=>{if(!busy)idle()};
+
+/* ---- rules ---- */
+$('resT').innerHTML=ELS.map(e=>`<tr><td style="color:${EL[e].c};font-weight:600">${EL[e].th}</td><td>${RES[e][0]}</td><td>${RES[e][1]}</td></tr>`).join('');
+(()=>{const pos={fire:[150,50],wind:[250,130],earth:[150,210],water:[50,130]};let s='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="currentColor"/></marker></defs>';
+ ELS.forEach(e=>{const [x1,y1]=pos[e],[x2,y2]=pos[BEATS[e]],dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),k=40/L;s+=`<path d="M${x1+dx*k} ${y1+dy*k} L${x2-dx*k} ${y2-dy*k}" stroke="currentColor" stroke-width="2.5" marker-end="url(#ah)"/>`});
+ ELS.forEach(e=>{const [x,y]=pos[e];s+=`<circle cx="${x}" cy="${y}" r="32" fill="${EL[e].c}"/>${glyph(x,y-9,e,1.1).replace(EL[e].c,'#fff').replace(EL[e].c,'#fff')}<text x="${x}" y="${y+17}" text-anchor="middle" fill="#fff" font-family="Mitr" font-size="17">${EL[e].th}</text>`});
+ s+='<text x="150" y="136" text-anchor="middle" font-size="13" fill="currentColor">ชนะ ×1.3</text>';$('cycle').innerHTML=s})();
+
+/* ---- routing ---- */
+function who(){const r=readToken(ME);$('who').textContent=unlocked()?`โหมดครู · ${TCH.room}`:r?`นักเรียนรหัส ${pad(r.id)}`:'';
+ $('navT').classList.toggle('hide',!unlocked());$('navA').classList.toggle('hide',!unlocked())}
+function route(){let v=(location.hash||'#me').slice(1);if(!['me','team','rules','teacher','arena'].includes(v))v='me';if(v==='arena'&&!unlocked())v='teacher';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
+ document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v==='arena')renderArena()}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+function boot(){if(unlocked()){A=LS.get(aKey(),null)||{teams:[],res:[]};if(!A.teams.length)A.teams=sample()}renderTeacher();renderArena();who();route()}
+renderMe();renderTeam();boot();
+
+}
+</script>
+</body>
+</html>
